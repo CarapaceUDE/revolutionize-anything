@@ -31,7 +31,7 @@ The prompts are plain Markdown. They work in any chat model or agent. No tools o
 ```
 revolutionize-anything/
 ├── README.md
-├── LICENSE                  # Cortex Dual License
+├── LICENSE                  # MIT License
 ├── prompts/
 │   ├── intake.md            # optional intake: memory-aware, brief, or fresh chat
 │   ├── pass.md              # one pass of the loop (five beats)
@@ -63,9 +63,6 @@ The run took 4 passes and converged at the desk-tested level. Nothing in it is f
 
 ## License
 
-Released under the **Cortex Dual License**. See [`LICENSE`](LICENSE).
-
-- Non-commercial use is free under the Community License.
-- Commercial use needs a separate commercial license. Contact [licensing@carapaceai.org](mailto:licensing@carapaceai.org).
+Released under the **MIT License**. See [`LICENSE`](LICENSE).
 
 Built by [carapaceai.org](https://carapaceai.org).
