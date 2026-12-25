@@ -1,0 +1,105 @@
+CORTEX DUAL LICENSE
+
+Copyright (c) 2024-present Ascendism / Cortex Contributors
+
+This software is made available under two licenses depending on your use case:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LICENSE A — COMMUNITY LICENSE (Non-Commercial Use)
+Applies to: individuals, students, researchers, hobbyists, non-profit
+organizations, and any use that is NOT for commercial purposes.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to use, copy,
+modify, merge, publish, distribute, and/or sublicense the Software for
+NON-COMMERCIAL PURPOSES only, subject to the following conditions:
+
+1. NON-COMMERCIAL USE DEFINED. "Non-Commercial Use" means use that is NOT
+   primarily intended for or directed toward commercial advantage or monetary
+   compensation. This includes personal projects, educational use, academic
+   research, open-source contributions, and use by registered non-profit
+   organizations in furtherance of their non-profit mission.
+
+2. ATTRIBUTION. The above copyright notice and this permission notice shall be
+   included in all copies or substantial portions of the Software.
+
+3. COMMERCIAL USE PROHIBITION. You may NOT use the Software under this license
+   for Commercial Use (as defined below). If you wish to use the Software for
+   Commercial Use, you must obtain a separate Commercial License from the
+   copyright holder.
+
+4. MODIFICATIONS. You may modify the Software for Non-Commercial Use. Any
+   modifications you distribute must (a) include a prominent notice stating that
+   you modified the Software, (b) retain this license notice, and (c) be made
+   available under the same license terms.
+
+5. NO SUBLICENSING FOR COMMERCIAL USE. You may not sublicense the Software to
+   any party for Commercial Use.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LICENSE B — COMMERCIAL LICENSE
+Applies to: businesses, for-profit organizations, and any Commercial Use.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMMERCIAL USE DEFINED. "Commercial Use" means any use of the Software by a
+for-profit entity, or any use — regardless of entity type — that is primarily
+intended for or directed toward commercial advantage or monetary compensation,
+including but not limited to:
+
+  • Running Cortex as part of a product or service offered to customers or
+    clients (including internal enterprise tooling);
+  • Embedding or integrating Cortex into a commercial product;
+  • Offering Cortex-based services, APIs, or workflows for a fee;
+  • Using Cortex to generate revenue directly or indirectly;
+  • Deploying Cortex within an organization with more than 5 employees or
+    contractors, regardless of direct monetization.
+
+REQUIREMENT. Any Commercial Use of this Software requires a valid, separately
+executed Commercial License Agreement with the copyright holder.
+
+TO OBTAIN A COMMERCIAL LICENSE, contact: licensing@carapaceai.org
+
+The Commercial License grants rights beyond those in the Community License
+(e.g., proprietary distribution, white-labeling, OEM embedding, and removes
+the non-commercial restriction) under terms negotiated directly with the
+copyright holder. Pricing and terms vary by use case.
+
+ENFORCEMENT. Use of this Software for Commercial Use without a valid Commercial
+License Agreement constitutes infringement of the copyright holder's exclusive
+rights and may be subject to legal action.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GENERAL TERMS (apply to both licenses)
+
+THIRD-PARTY COMPONENTS. This software includes third-party open-source
+components. Each component is governed by its own license. See the
+package.json and node_modules directories for individual component licenses.
+Nothing in this license restricts your rights under any applicable open-source
+license for those components.
+
+TRADEMARKS. This license does not grant permission to use the trade names,
+trademarks, service marks, or product names of the copyright holder, except as
+required for reasonable and customary use in describing the origin of the
+Software and reproducing the content of this notice.
+
+GOVERNING LAW. This license is governed by the laws of the jurisdiction in
+which the copyright holder is domiciled, without regard to conflict of law
+provisions.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For questions about licensing: licensing@carapaceai.org
+Project home: https://github.com/CarapaceUDE/cortex

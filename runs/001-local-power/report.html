@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>revolutionize-anything · report</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --card: #12161c;
+    --card-2: #161b22;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.14);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --faint: #6b7280;
+    --ok: #86b89a;        /* restrained emerald */
+    --ok-bg: rgba(134,184,154,0.10);
+    --ok-line: rgba(134,184,154,0.28);
+    --lime: #b4c78a;      /* restrained lime */
+    --lime-bg: rgba(180,199,138,0.10);
+    --lime-line: rgba(180,199,138,0.28);
+    --amber: #d3b072;     /* restrained amber */
+    --amber-bg: rgba(211,176,114,0.10);
+    --amber-line: rgba(211,176,114,0.28);
+    --rose: #cf8f8f;      /* restrained rose */
+    --rose-bg: rgba(207,143,143,0.10);
+    --rose-line: rgba(207,143,143,0.28);
+    --neutral-bg: rgba(255,255,255,0.04);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--text); text-decoration-color: rgba(255,255,255,0.25); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--lime); }
+  :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(11,13,16,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+  .brand svg { display: block; }
+  .wordmark { font-family: var(--mono); font-size: 14px; letter-spacing: -0.01em; color: var(--text); }
+  .wordmark span { color: var(--faint); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.02em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--neutral-bg); white-space: nowrap; }
+  .badge b { color: var(--text); font-weight: 500; }
+  .badge.ev b { color: var(--lime); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); display: inline-block; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 56px 0 36px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 22px; max-width: 22ch; }
+  .friction { color: var(--muted); font-size: 15px; max-width: 72ch; margin: 0 0 34px; padding-left: 14px; border-left: 2px solid var(--line-strong); }
+  .friction b { color: var(--text); font-weight: 500; }
+
+  .summary { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; }
+  .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+  .answer p { margin: 0 0 10px; font-size: 17px; line-height: 1.62; }
+  .answer p:last-child { margin-bottom: 0; }
+  .answer strong { font-weight: 600; color: #fff; }
+  blockquote.absurdity { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); font-family: var(--serif); font-style: italic; font-size: 17.5px; line-height: 1.5; color: #e5e7eb; }
+  blockquote.absurdity cite { display: block; margin-top: 10px; font-family: var(--mono); font-style: normal; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; color: #d1d5db; border: 1px solid var(--line); background: var(--neutral-bg); border-radius: 999px; padding: 4px 11px; line-height: 1.4; }
+  .chip::before { content: "−"; color: var(--rose); margin-right: 6px; font-weight: 600; }
+
+  /* whole-problem strip */
+  .wpc { margin-top: 18px; }
+  .wpc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .wpc-tally { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+  .wpc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  details.need { border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); overflow: hidden; transition: border-color .2s ease; }
+  details.need[open] { border-color: var(--line-strong); }
+  details.need summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  details.need summary::-webkit-details-marker { display: none; }
+  details.need .need-name { font-size: 14px; color: var(--text); line-height: 1.35; }
+  details.need .need-detail { padding: 0 14px 14px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--line); font-family: var(--mono); }
+  .pill.met { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-line); }
+  .pill.partly { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
+  .pill.dropped { color: var(--rose); background: var(--rose-bg); border-color: var(--rose-line); }
+  .pill.neutral { color: var(--muted); background: var(--neutral-bg); }
+  .hint { color: var(--faint); font-size: 12px; }
+
+  /* ---------- tabs ---------- */
+  .tabs-bar { position: sticky; top: 61px; z-index: 15; background: rgba(11,13,16,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-top: 28px; }
+  .tablist { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tablist::-webkit-scrollbar { display: none; }
+  .tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-size: 14.5px; padding: 14px 14px 12px; cursor: pointer; white-space: nowrap; transition: color .18s ease, border-color .18s ease; }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--lime); }
+  .tab .n { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-right: 8px; }
+  main { padding: 34px 0 64px; min-height: 50vh; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: rise .28s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .panel.active { animation: none; } html { scroll-behavior: auto; } }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h3 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: -0.005em; }
+  .section-lead { color: var(--muted); margin: 0 0 24px; max-width: 76ch; }
+  .block { margin-top: 34px; }
+  .block > h3.block-title { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin-bottom: 14px; }
+
+  /* solution */
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .tier { display: flex; flex-direction: column; gap: 14px; }
+  .tier-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tier-id { font-family: var(--mono); font-size: 12px; color: var(--lime); border: 1px solid var(--lime-line); background: var(--lime-bg); border-radius: 6px; padding: 1px 7px; }
+  .tier .for { color: var(--muted); font-size: 13.5px; margin: -8px 0 0; }
+  .tier p.desc { margin: 0; color: #d1d5db; font-size: 14.5px; }
+  .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px; }
+  ul.clean { margin: 0; padding: 0; list-style: none; }
+  ul.clean li { position: relative; padding-left: 16px; margin: 0 0 6px; font-size: 14px; color: #d1d5db; }
+  ul.clean li::before { content: ""; position: absolute; left: 2px; top: 0.68em; width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
+  ul.clean.stack li::before { background: var(--lime); }
+  details.steps { border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto; }
+  details.steps summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text); }
+  details.steps summary::-webkit-details-marker { display: none; }
+  details.steps summary::after { content: "+"; font-family: var(--mono); color: var(--faint); font-size: 18px; line-height: 1; }
+  details.steps[open] summary::after { content: "–"; }
+  ol.steps-list { margin: 12px 0 0; padding-left: 22px; }
+  ol.steps-list li { margin: 0 0 10px; font-size: 14px; color: #d1d5db; }
+  ol.steps-list li::marker { color: var(--faint); font-family: var(--mono); font-size: 12px; }
+
+  .tag { display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; border-radius: 5px; padding: 1px 7px; border: 1px solid var(--line); color: var(--muted); background: var(--neutral-bg); white-space: nowrap; }
+  .tag.documented { color: #c7d2e0; }
+  .tag.desk-tested { color: var(--lime); border-color: var(--lime-line); background: var(--lime-bg); }
+  .tag.field-tested { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+  .tag.proposed { color: var(--amber); border-color: var(--amber-line); background: var(--amber-bg); }
+  .tag.firsthand { color: #c7d2e0; }
+  .tag.check-opened { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+  .tag.check-excerpted { color: var(--amber); border-color: var(--amber-line); background: var(--amber-bg); }
+  .tag.check-recalled { color: var(--rose); border-color: var(--rose-line); background: var(--rose-bg); }
+
+  .gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .gate { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .gate-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .gate p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .pill.pass { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-line); }
+  .pill.fail { color: var(--rose); background: var(--rose-bg); border-color: var(--rose-line); }
+  .pill.unknown { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
+
+  .callout { margin-top: 34px; border: 1px solid var(--lime-line); background: linear-gradient(180deg, rgba(180,199,138,0.06), rgba(180,199,138,0.02)); border-radius: var(--radius); padding: 22px 26px; }
+  .callout .label { color: var(--lime); }
+  .callout p { margin: 0 0 8px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+
+  /* loop timeline */
+  .timeline { position: relative; margin: 8px 0 0; padding: 0; list-style: none; }
+  .timeline::before { content: ""; position: absolute; left: 17px; top: 10px; bottom: 10px; width: 1px; background: var(--line-strong); }
+  .pass { position: relative; padding-left: 54px; margin-bottom: 14px; }
+  .pass-dot { position: absolute; left: 0; top: 16px; width: 35px; height: 35px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; color: var(--muted); transition: border-color .2s, color .2s; }
+  .pass.open .pass-dot, .pass:hover .pass-dot { border-color: var(--lime-line); color: var(--lime); }
+  .pass-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s; }
+  .pass.open .pass-card { border-color: var(--line-strong); }
+  .pass-toggle { width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+  .pass-kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 3px; }
+  .pass-headline { font-size: 15.5px; color: var(--text); }
+  .chev { font-family: var(--mono); color: var(--faint); font-size: 18px; transition: transform .22s ease; }
+  .pass.open .chev { transform: rotate(45deg); }
+  .pass-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+  .pass.open .pass-body { grid-template-rows: 1fr; }
+  .pass-inner { overflow: hidden; }
+  .pass-content { padding: 0 20px 18px; border-top: 1px solid transparent; }
+  .pass.open .pass-content { border-top-color: var(--line); padding-top: 14px; }
+  .pass-content p { margin: 0 0 12px; color: #d1d5db; font-size: 14.5px; }
+  .cand-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .cand { font-size: 12.5px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; color: #d1d5db; background: var(--neutral-bg); }
+  .cand b { font-family: var(--mono); font-weight: 500; color: var(--text); margin-right: 6px; }
+  .cand.killed, .cand.superseded { color: var(--faint); text-decoration: line-through; text-decoration-color: rgba(207,143,143,0.6); }
+  .cand.parked { color: var(--amber); border-color: var(--amber-line); }
+  .cand.survivor, .cand.revised, .cand.confirmed { border-color: var(--lime-line); }
+  .yield { font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--lime-line); padding-left: 12px; }
+  .yield b { color: var(--text); font-weight: 500; }
+
+  .kills { display: grid; gap: 10px; }
+  .kill { display: grid; grid-template-columns: 150px 1fr; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .kill-id { display: flex; flex-direction: column; gap: 6px; }
+  .kill-id .kid { font-family: var(--mono); font-size: 13px; color: var(--text); }
+  .kill-id .kname { font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .fate { align-self: flex-start; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); }
+  .fate.killed { color: var(--rose); border-color: var(--rose-line); background: var(--rose-bg); }
+  .fate.parked { color: var(--amber); border-color: var(--amber-line); background: var(--amber-bg); }
+  .fate.superseded { color: var(--muted); background: var(--neutral-bg); }
+  .kill p { margin: 0 0 6px; font-size: 14px; color: #d1d5db; }
+  .kill .taught { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .kill .taught b { color: var(--text); font-weight: 500; }
+
+  /* evidence */
+  .probes { display: grid; gap: 16px; }
+  .probe { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .probe-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .probe-title { display: flex; align-items: baseline; gap: 10px; }
+  .probe-id { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .probe .q { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .probe .result { margin: 0 0 14px; font-size: 14.5px; color: #e5e7eb; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kv div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--card-2); }
+  .kv dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+  .kv dd { margin: 2px 0 0; font-size: 13px; color: #d1d5db; }
+  .sources { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .sources li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .sources li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .src-name { font-size: 14px; }
+  .src-name a { word-break: break-word; }
+  .src-urls { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 3px; }
+  .src-urls a { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.25); }
+  .src-urls a:hover { color: var(--lime); }
+  .src-findings { margin: 6px 0 0; padding-left: 16px; color: var(--muted); font-size: 13.5px; }
+  .src-findings li { display: list-item; border: 0; padding: 0; margin: 0 0 3px; }
+  .src-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--muted); font-size: 12.5px; margin: -8px 0 20px; align-items: center; }
+
+  /* spread */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .col-card h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .col-card.give h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+  .col-card.sell h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .spread-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+  .spread-notes .card { padding: 18px 20px; }
+
+  .content-grid { display: grid; gap: 16px; }
+  .copy-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .copy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .copy-head .label { margin: 0; }
+  .copy-btn { appearance: none; font: inherit; font-size: 12.5px; color: var(--muted); background: var(--neutral-bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 11px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; display: inline-flex; align-items: center; gap: 6px; }
+  .copy-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .copy-btn.copied { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+  pre.copy-src { margin: 0; white-space: pre-wrap; word-wrap: break-word; font-family: var(--mono); font-size: 13px; line-height: 1.65; color: #d1d5db; }
+  .quip-list { list-style: none; margin: 0; padding: 0; }
+  .quip-list li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 16.5px; color: #e5e7eb; }
+  .quip-list li:first-child { padding-top: 0; }
+  .quip-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .script { display: grid; gap: 6px; }
+  .beat { display: grid; grid-template-columns: 64px 1fr; gap: 12px; font-size: 14.5px; color: #d1d5db; }
+  .beat .t { font-family: var(--mono); font-size: 12.5px; color: var(--faint); padding-top: 2px; }
+  .beat.end .line { font-family: var(--mono); letter-spacing: 0.04em; color: var(--lime); }
+  .img-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .img-card { position: relative; aspect-ratio: 4 / 5; border: 1px solid var(--line-strong); border-radius: 12px; background: radial-gradient(120% 90% at 20% 0%, #1a2029 0%, #0e1116 60%, #0b0d10 100%); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .img-card .principle { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; color: var(--lime); }
+  .img-card .line { font-family: var(--serif); font-size: 21px; line-height: 1.3; color: var(--text); }
+  .img-card .foot { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--faint); }
+  .img-card .copy-btn { position: absolute; top: 12px; right: 12px; padding: 2px 8px; font-size: 11.5px; }
+  .moments { margin: 0; padding: 0; list-style: none; }
+  .moments li { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: #d1d5db; }
+  .moments li:last-child { border-bottom: 0; }
+  .moments .p { font-family: var(--mono); font-size: 12px; color: var(--faint); padding-top: 2px; }
+
+  /* actionable path forward */
+  .first-move { margin-top: 18px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; border: 1px solid var(--lime-line); background: linear-gradient(180deg, rgba(180,199,138,0.07), rgba(180,199,138,0.02)); border-radius: var(--radius); padding: 16px 22px; }
+  .first-move .label { color: var(--lime); margin: 0; white-space: nowrap; }
+  .first-move p.fm-text { margin: 0; flex: 1 1 420px; color: #e5e7eb; font-size: 15.5px; }
+  .first-move a.fm-link { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .first-move a.fm-link:hover { color: var(--lime); }
+  .path-for { color: var(--muted); font-size: 14px; margin: -12px 0 22px; padding-left: 14px; border-left: 2px solid var(--line-strong); max-width: 80ch; }
+  .path-for b { color: var(--text); font-weight: 500; }
+  .horizons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .horizon { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+  .horizon::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--lime); opacity: 0.55; }
+  .horizon.h2::before { opacity: 0.35; }
+  .horizon.h3::before { opacity: 0.2; }
+  .hz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hz-when { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
+  .horizon h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; letter-spacing: -0.01em; }
+  .hz-goal { margin: -8px 0 0; color: var(--faint); font-size: 13px; }
+  ol.hz-actions { margin: 0; padding: 0; list-style: none; counter-reset: hz; display: flex; flex-direction: column; gap: 10px; }
+  ol.hz-actions li { counter-increment: hz; position: relative; padding-left: 28px; font-size: 14px; color: #d1d5db; line-height: 1.55; }
+  ol.hz-actions li::before { content: counter(hz, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .gokill { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .gokill p { margin: 0 0 6px; }
+  .gokill p:last-child { margin-bottom: 0; }
+  .gokill b { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
+  .gokill b.go { color: var(--ok); }
+  .gokill b.kill { color: var(--rose); }
+  .wedge { margin-top: 22px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card-2); padding: 22px 26px; }
+  .wedge .wedge-note { margin: 0 0 16px; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: #e5e7eb; max-width: 78ch; }
+  .wedge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .wedge-item { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 14px 16px; }
+  .wedge-item h4 { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .wedge-item p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--faint); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+  footer .wordmark { font-size: 12.5px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  .files { font-family: var(--mono); font-size: 12px; }
+
+  .empty { padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+
+  @media (max-width: 820px) {
+    .summary { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .horizons { grid-template-columns: 1fr; }
+    .kill { grid-template-columns: 1fr; gap: 8px; }
+    .tabs-bar { top: 0; }
+    .topbar { position: static; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 18px; }
+    .card { padding: 20px; }
+    .sources li { grid-template-columns: 1fr; }
+    .src-tags { justify-content: flex-start; }
+    .moments li { grid-template-columns: 32px 1fr; }
+    .moments li .tag { grid-column: 2; justify-self: start; }
+  }
+  @media print {
+    .topbar, .tabs-bar { position: static; }
+    .panel { display: block !important; margin-bottom: 30px; }
+    .pass-body { grid-template-rows: 1fr !important; }
+    .copy-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="revolutionize-anything">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="20" height="20" rx="5.5" fill="none" stroke="rgba(255,255,255,0.22)"/>
+        <path d="M6 14.5 L10 10.5 L13 12.5 L16.5 7.5" fill="none" stroke="#b4c78a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13.6 7.2 L16.7 7.2 L16.7 10.3" fill="none" stroke="#b4c78a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark">revolutionize<span>-</span>anything</span>
+    </a>
+    <div class="badges" id="badges"></div>
+  </div>
+</header>
+
+<div id="top"></div>
+<section class="hero" aria-labelledby="run-title">
+  <div class="wrap" id="hero"></div>
+</section>
+
+<nav class="tabs-bar" aria-label="Report sections">
+  <div class="wrap">
+    <div class="tablist" role="tablist" id="tablist"></div>
+  </div>
+</nav>
+
+<main class="wrap" id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="wordmark">revolutionize-anything</span> · built by <a href="https://carapaceai.org" rel="noopener">carapaceai.org</a></span>
+    <span class="files" id="footer-files"></span>
+  </div>
+</footer>
+
+<noscript><p style="padding:20px;color:#9ca3af">This report needs JavaScript to lay out the embedded run data.</p></noscript>
+
+<!--
+  RUN DATA. Replace the JSON object below with a run's report.json
+  (or use: python3 scripts/render_report.py <report.json> <output.html>).
+  Keep it valid JSON. The renderer escapes "<" so "</script>" inside strings is safe.
+
+  Schema (all text is plain text; no HTML):
+  {
+    "meta": {
+      "runId": "string", "title": "string",
+      "status": "converged | killed | budget hit", "runStatus": "handed off | ...",
+      "passesRun": 4, "evidenceLevel": "proposed | desk-tested | field-tested",
+      "date": "YYYY-MM-DD (optional)",
+      "files": ["handoff.md", "content.md", "RUN.md"]
+    },
+    "summary": {
+      "friction": "raw starting friction",
+      "objective": "optional one-sentence objective",
+      "answer": ["sentence 1", "sentence 2"],
+      "absurdity": "After this, doing it the old way looks absurd because ...",
+      "disappears": ["thing deleted", "..."],
+      "wholeProblem": [ { "need": "...", "status": "met | partly met | dropped", "detail": "..." } ],
+      "firstMove": "optional: the first move this week, one line (shown in the summary)"
+    },
+    "action_path": {
+      "forWhom": "optional: whose position the path is written from",
+      "label": "proposed (default) | desk-tested | field-tested",
+      "thisWeek":    { "actions": [ { "text": "...", "label": "proposed" } ] },
+      "first30Days": { "actions": [ { "text": "...", "label": "proposed" } ], "go": "...", "kill": "..." },
+      "days31to90":  { "actions": [ { "text": "...", "label": "proposed" } ] },
+      "entryWedge":  { "note": "...", "wedges": [ { "who": "Builder / installer", "move": "...", "label": "proposed" } ] }
+    },
+    "solution": {
+      "lead": "optional intro line",
+      "tiers": [ {
+        "id": "S1", "name": "...", "forWhom": "...", "description": "...", "label": "desk-tested",
+        "disappears": ["..."], "stacked": ["..."],
+        "steps": [ { "text": "...", "label": "desk-tested | proposed" } ]
+      } ],
+      "gates": [ { "name": "Safety", "status": "pass | fail | unknown | mixed", "detail": "..." } ],
+      "nextFieldTest": { "title": "...", "text": "...", "measure": ["..."], "label": "proposed" },
+      "openQuestions": ["..."]
+    },
+    "loop": {
+      "passes": [ {
+        "n": 1, "name": "Survey & Pattern", "headline": "one line", "summary": "...",
+        "candidates": [ { "id": "C1", "name": "...", "status": "active | survivor | revised | confirmed | killed | parked | superseded" } ],
+        "yield": "..."
+      } ],
+      "kills": [ { "id": "C4", "name": "...", "fate": "killed | parked | superseded", "pass": "P2", "why": "...", "taught": "..." } ]
+    },
+    "evidence": {
+      "probes": [ {
+        "id": "P1", "title": "...", "file": "probes/....md", "question": "...",
+        "baseline": "...", "killCriterion": "...", "result": "...", "label": "documented | desk-tested | ...",
+        "sources": [ { "name": "...", "urls": ["https://..."], "check": "opened | excerpted | recalled", "findings": ["..."] } ]
+      } ]
+    },
+    "spread": {
+      "giveAway": ["..."], "sell": ["..."], "giveSellLabel": "proposed",
+      "whoCopies": ["..."], "easyToCopy": ["..."], "whereTheyGather": ["..."],
+      "bugReport": { "title": "CIVILIZATION BUG REPORT #n", "fields": [ { "key": "AFFECTED SYSTEM", "value": "..." } ] },
+      "quips": ["..."],
+      "script": [ { "time": "00–03", "line": "..." } ],
+      "imageCards": [ { "principle": "...", "line": "..." } ],
+      "loopLog": ["Pass 1: ..."],
+      "moments": [ { "pass": "P1", "text": "...", "type": "...", "label": "documented (...)" } ]
+    }
+  }
+-->
+<script id="run-data" type="application/json">
+{
+  "meta": {
+    "runId": "001-local-power",
+    "title": "Local-first power generation",
+    "status": "converged",
+    "runStatus": "handed off",
+    "passesRun": 4,
+    "evidenceLevel": "desk-tested",
+    "date": "2026-12-25",
+    "files": [
+      "report.html",
+      "handoff.md",
+      "content.md",
+      "RUN.md",
+      "probes/"
+    ]
+  },
+  "summary": {
+    "friction": "Power grid transmission lines cannot keep up, and we need a local-first solution for power generation within 5 years globally.",
+    "objective": "Deliver reliable, affordable, locally generated electricity directly where consumed—without waiting for new long-distance transmission—deployable globally within five years.",
+    "answer": [
+      "Stop waiting for new transmission lines and big transformers: generate and store power on the customer's side of the transformer a building already has, and never send power back out to the grid.",
+      "That means two tiers: modular 10–250 kW low-voltage power blocks (≤480V, ≤1,200A) with solar, daily-cycled batteries, and a zero-export control for buildings, clinics, and campuses; plus 800–1,920W plug-in solar kits for renters, apartments, and weak-grid shops."
+    ],
+    "absurdity": "After this, doing it the old way looks absurd because waiting 5+ years for a utility transmission study and 3 years for a substation transformer just to power a building or apartment with sunlight falling on its own roof or balcony is like building a cross-country aqueduct before installing a rain barrel.",
+    "disappears": [
+      "New HV transmission",
+      "61-month export interconnection queues",
+      "128–160 week power/GSU transformers",
+      "18–36 month MV switchgear",
+      "Bespoke civil substations",
+      "Oversized idle seasonal batteries",
+      "Homeowner/landlord deed gate",
+      "Licensed electrician bottleneck",
+      "Permitting bureaucracy",
+      "3x soft-cost penalty",
+      "Separate UPS/diesel backup spend"
+    ],
+    "wholeProblem": [
+      {
+        "need": "Bypass transmission bottleneck",
+        "status": "met",
+        "detail": "Both surviving tiers stay behind existing building transformers or wall outlets, deleting new HV lines, 61-month interconnection queues, and 128–160+ week power transformer waits (desk-tested, probes/p3-a-regulatory-bypass.md, probes/p3-b-supply-cost-bottlenecks.md)."
+      },
+      {
+        "need": "Local-first power generation",
+        "status": "met",
+        "detail": "Generates and daily-buffers electricity directly at the point of use across buildings, which account for >50% of global final electricity demand (documented, IEA, probes/p4-a-lv-share-softcosts.md)."
+      },
+      {
+        "need": "Deployable within 5 years",
+        "status": "met",
+        "detail": "Global clean-tech manufacturing already exceeds 200% of demand, LV panelboards ship in 14–19 weeks, and zero-export / plug-in legal pathways are already enacted in major markets (desk-tested, probes/p3-a, p3-b, p4-a)."
+      },
+      {
+        "need": "Global scale (rich + developing)",
+        "status": "partly met",
+        "detail": "Daily-cycled solar+LFP ($0.107/kWh) beats weak-grid diesel ($0.45–$0.50/kWh) and retail grids ($0.13–$0.35/kWh), but North American battery tariffs ($145/kWh vs $88/kWh China), 3x US solar soft costs ($2.53–$3.60/W vs $0.82/W Australia), and upfront-cash financing gaps for ~715M unserved people remain real constraints (desk-tested, probes/p3-b, p4-a)."
+      },
+      {
+        "need": "All loads & seasons (24/7 heavy industry + winter/monsoon lulls)",
+        "status": "partly met",
+        "detail": "Halving battery cycling doubles storage LCOS, so multi-day winter/monsoon lulls still require existing grid trickle or a small local fuel/biogas backstop; heavy >1 MW MV/HV industrial plants are only helped indirectly via freed transmission headroom (desk-tested, probes/p3-b-supply-cost-bottlenecks.md)."
+      }
+    ],
+    "firstMove": "Pick one building or balcony you can actually reach, and check whether it can make and use its own power on the customer's side of the meter, behind the transformer or outlet it already has, without a new transformer or an export queue."
+  },
+  "solution": {
+    "lead": "A two-tier behind-the-meter local-first architecture that stays strictly on the low-voltage customer side of existing transformers and wall outlets (desk-tested).",
+    "tiers": [
+      {
+        "id": "S1-LV",
+        "name": "Zero-Export Low-Voltage Power-Block",
+        "forWhom": "Tier 1 · 10–250 kW, ≤480V / ≤1,200A · commercial buildings, clinics, schools, warehouses, village micro-hubs",
+        "description": "Factory-packaged solar PV + daily-cycled LFP battery + certified zero-export power control system (UL 1741 PCS / Function 32R relay) or non-parallel transfer switch + smart thermal/batch load controller (water heating, HVAC pre-cooling, cold storage), installed behind an existing building service transformer. Multi-building campuses scale via parallel LV blocks rather than new MV substations. Existing grid wires (one-way trickle) or a small local fuel/biogas generator serve strictly as a 5–15% seasonal lull backstop.",
+        "label": "desk-tested",
+        "disappears": [
+          "New HV transmission",
+          "61-month export interconnection queues",
+          "128–160 week power/GSU transformers",
+          "18–36 month MV switchgear",
+          "Bespoke civil substations",
+          "Oversized idle seasonal batteries"
+        ],
+        "stacked": [
+          "Local generation",
+          "One-way check-valve grid isolation",
+          "Daily buffering",
+          "Thermal/batch load shifting"
+        ],
+        "steps": [
+          {
+            "text": "Audit the existing building service transformer and main panel rating; size one or more modular blocks to ≤1,200A / ≤250 kW at ≤480V (or 400V 3-phase) so no new MV transformer or >1,200A custom switchboard is required (probes/p4-a-lv-share-softcosts.md).",
+            "label": "desk-tested"
+          },
+          {
+            "text": "Choose non-parallel transfer-switch isolation (where exempt from utility review, e.g., NY SIR) or certified zero-export (UL 1741 PCS / Function 32R reverse-power relay / CT-clamped hybrid inverter) to enter fast-track review (0–20 business days in NY/MN/PG&E; immediate behind-the-meter operation in Pakistan) (probes/p3-a-regulatory-bypass.md).",
+            "label": "desk-tested"
+          },
+          {
+            "text": "Size LFP storage strictly for ~1 daily cycle (80% depth) and pair with automated thermal/batch load shifting (pre-cooling, water heating, pumping during solar peak); keep the existing grid connection (one-way import only) or a small backup generator for multi-day seasonal lulls (probes/p3-b-supply-cost-bottlenecks.md).",
+            "label": "desk-tested"
+          },
+          {
+            "text": "Indicative benchmark hardware/turnkey economics: LFP packs $88/kWh China / $130/kWh EU / $145/kWh NA; turnkey utility/C&I BESS ~$125/kWh outside US/China; daily-cycled solar+LFP ~$0.107/kWh vs $0.45–$0.50/kWh weak-grid diesel (probes/p3-b-supply-cost-bottlenecks.md).",
+            "label": "documented"
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "name": "Plug-In Appliance-Grade Self-Power Kit",
+        "forWhom": "Tier 2 · 800–1,920W · renters, apartments, households, weak-grid small shops",
+        "description": "Standardized, safety-listed (UL 3700 / EU 800 VA) plug-in solar PV + LFP battery + UPS pass-through unit for renters, apartments, and weak-grid small shops—plugging into a standard wall outlet or directly powering high-draw appliances with no electrician, no utility permit, and no property deed.",
+        "label": "desk-tested",
+        "disappears": [
+          "Homeowner/landlord deed gate",
+          "Licensed electrician bottleneck",
+          "Permitting bureaucracy",
+          "3x soft-cost penalty",
+          "Separate UPS/diesel backup spend"
+        ],
+        "stacked": [
+          "Daytime generation",
+          "Outage UPS backup",
+          "Retail consumer-electronics distribution"
+        ],
+        "steps": [
+          {
+            "text": "Check local plug-in allowance (Germany: 800 VA inverter / 2,000 Wp panels + online Marktstammdatenregister; 10 US states including UT, CO, CA, VA, NJ, MD, VT, ME: 1,200–1,920W with UL 3700 listing and no utility interconnection agreement) (probes/p3-a-regulatory-bypass.md).",
+            "label": "desk-tested"
+          },
+          {
+            "text": "Mount panels on balcony/yard/roof, plug UL 3700/CE-certified inverter+LFP kit into a standard outlet (or run critical fridge/router/fan loads directly through the kit's UPS pass-through).",
+            "label": "proposed"
+          }
+        ]
+      }
+    ],
+    "gates": [
+      {
+        "name": "Safety",
+        "status": "pass",
+        "detail": "Pass when using UL 1741 SB/PCS or Function 32R relays (S1-LV) and UL 3700 / anti-islanding microinverters (S2); must check dedicated branch circuit rules and local fire/LFP placement codes (desk-tested)."
+      },
+      {
+        "name": "Legality",
+        "status": "pass / unknown",
+        "detail": "Pass in jurisdictions with non-export fast tracks (US Rule 21/NY SIR/MN, EU, Pakistan) and plug-in statutes (Germany, 10 US states); unknown/must check in the remaining 40 US states and countries lacking plug-in or landlord/HOA protections (desk-tested)."
+      },
+      {
+        "name": "Feasibility",
+        "status": "pass / fail",
+        "detail": "Pass for buildings/C&I ≤1,200A and residential/small-shop loads within 5 years (>200% factory capacity, 14–19 wk LV panelboards); Fail for multi-MW MV/HV installations requiring new power transformers (128–160 wk) or seasonal multi-day battery-only autonomy (desk-tested)."
+      }
+    ],
+    "nextFieldTest": {
+      "title": "One 50–100 kW zero-export LV Power-Block, 90 days",
+      "text": "Nothing is field-tested yet. Deploy one pre-wired 50–100 kW zero-export LV Power-Block (S1-LV) behind an existing 480V/400V commercial transformer (e.g., a cold-storage warehouse or weak-grid clinic) and measure over 90 days:",
+      "measure": [
+        "Actual permitting days",
+        "Total installed $/W (tracking soft costs)",
+        "Daily LFP cycle utilization",
+        "Thermal load-shift share"
+      ],
+      "label": "proposed"
+    },
+    "openQuestions": [
+      "Soft-cost compression (partly met — global scale): How close can factory pre-wiring + instant permitting bring US S1-LV installed costs to Australia's $0.82/W baseline?",
+      "Unserved financing (partly met — global scale): What mobile-money PAYGo or appliance-leasing unit economics let households among the ~715M unserved adopt S2 with zero upfront cash?",
+      "Seasonal lulls & heavy industry (partly met — all loads & seasons): What is the lowest-cost clean fuel/thermal backstop for the 5–15% winter/monsoon lull where no grid trickle exists, and how much transmission headroom does building offloading free for >1 MW industrial loads?",
+      "Which remaining US states and Global South bodies will adopt UL 3700 / IEC plug-in standards in 2027–2028?"
+    ]
+  },
+  "loop": {
+    "passes": [
+      {
+        "n": 1,
+        "name": "Survey & Pattern",
+        "headline": "Documented the grid bottleneck and sketched five local-first patterns.",
+        "summary": "Documented the 5–15 year transmission bottleneck and sketched five distinct local-first patterns from plumbing check-valves to cellular autonomy.",
+        "candidates": [
+          {
+            "id": "C1",
+            "name": "Zero-export behind-the-meter generation + buffering",
+            "status": "active"
+          },
+          {
+            "id": "C2",
+            "name": "Plug-in cellular self-power (renter/small-user scale)",
+            "status": "active"
+          },
+          {
+            "id": "C3",
+            "name": "Demand-follows-supply thermal & batch load coupling",
+            "status": "active"
+          },
+          {
+            "id": "C4",
+            "name": "Neighborhood micro-mesh across adjacent sites",
+            "status": "active"
+          },
+          {
+            "id": "C5",
+            "name": "Piggyback on existing fleets, roofs, waste streams",
+            "status": "active"
+          }
+        ],
+        "yield": "Defined 5-yr global objective, documented grid baseline (probes/p1-baseline-grid.md), sketched C1–C5."
+      },
+      {
+        "n": 2,
+        "name": "Stress & Stack",
+        "headline": "Killed neighbor grids and standalone load shifting; stacked survivors into two tiers.",
+        "summary": "Killed neighbor-to-neighbor grids (utility monopoly laws) and standalone load shifting; stacked survivors into a commercial zero-export power block and a plug-in appliance kit.",
+        "candidates": [
+          {
+            "id": "S1",
+            "name": "Zero-export modular Power-Block (C1+C3+C5)",
+            "status": "active"
+          },
+          {
+            "id": "S2",
+            "name": "Plug-in appliance-grade self-power kit (C2+C3+C5)",
+            "status": "active"
+          },
+          {
+            "id": "C4",
+            "name": "Neighborhood micro-mesh",
+            "status": "killed"
+          },
+          {
+            "id": "C3",
+            "name": "Standalone load shifting",
+            "status": "killed"
+          },
+          {
+            "id": "C5",
+            "name": "Standalone V2X fleets / biogas",
+            "status": "parked"
+          },
+          {
+            "id": "C1 & C2",
+            "name": "Unstacked originals",
+            "status": "superseded"
+          }
+        ],
+        "yield": "Killed C4 & standalone C3; parked C5; stacked into S1 & S2; set probes P3-A/B."
+      },
+      {
+        "n": 3,
+        "name": "Probe & Yield",
+        "headline": "Real lead times killed multi-megawatt units; pivoted to low voltage behind existing transformers.",
+        "summary": "Desk-tested real 2026 tariffs, battery prices, and transformer lead times—which killed multi-megawatt local units (128–160 week transformer wait) and forced a pivot to low-voltage blocks behind existing building transformers plus daily-cycled batteries.",
+        "candidates": [
+          {
+            "id": "S1-LV",
+            "name": "Revised Zero-Export LV Power-Block (10–250 kW behind existing ≤480V transformer)",
+            "status": "revised"
+          },
+          {
+            "id": "S2",
+            "name": "Plug-in Appliance-Grade Self-Power Kit (800–1,920W)",
+            "status": "confirmed"
+          },
+          {
+            "id": "S1-MV",
+            "name": "Multi-MW medium-voltage Power-Block",
+            "status": "killed"
+          }
+        ],
+        "yield": "Desk-tested P3-A/B; confirmed S2; killed S1-MV (128–160 wk transformers); pivoted to S1-LV + daily-cycling LFP."
+      },
+      {
+        "n": 4,
+        "name": "Refine",
+        "headline": "Confirmed buildings are over half of demand; capped block size; converged.",
+        "summary": "Confirmed buildings use >50% of global electricity and low-voltage panelboards ship in 14–19 weeks, capped block size at standard panelboard limits, and flagged US soft costs and seasonal lulls as open gaps.",
+        "candidates": [
+          {
+            "id": "S1-LV",
+            "name": "Zero-Export LV Power-Block (10–250 kW, ≤480V/≤1,200A)",
+            "status": "survivor"
+          },
+          {
+            "id": "S2",
+            "name": "Plug-in Appliance Self-Power Kit (800–1,920W)",
+            "status": "survivor"
+          }
+        ],
+        "yield": "Desk-tested P4-A; confirmed >50% building share & 14–19 wk LV panelboards; capped S1-LV ≤1,200A; ran Whole-problem check; converged."
+      }
+    ],
+    "kills": [
+      {
+        "id": "C4",
+        "name": "Neighborhood micro-mesh across property lines",
+        "fate": "killed",
+        "pass": "P2",
+        "why": "Crossing property lines triggers utility franchise/monopoly laws across rich grids, blocking \u003c5-year deployment without multi-year legislation.",
+        "taught": "Stay behind the meter to avoid multi-year legislative fights."
+      },
+      {
+        "id": "C3",
+        "name": "Standalone demand-follows-supply load shifting",
+        "fate": "killed",
+        "pass": "P2",
+        "why": "Shifts load but generates zero power; cannot serve critical loads alone.",
+        "taught": "Fold into S1-LV and S2 as a battery-shrinking stack."
+      },
+      {
+        "id": "C5",
+        "name": "Standalone V2X vehicle fleets / local biogas",
+        "fate": "parked",
+        "pass": "P2",
+        "why": "Excludes non-EV global majority and biogas is geographically patchy and maintenance-heavy.",
+        "taught": "Extract commodity EV-battery/PV supply chain into S1/S2; keep biogas/V2X as optional local add-ons."
+      },
+      {
+        "id": "C1 & C2",
+        "name": "Unstacked originals",
+        "fate": "superseded",
+        "pass": "P2",
+        "why": "C1 alone excludes renters/small users; C2 alone misses C&I/industrial scale.",
+        "taught": "Stacked into complementary two-tier architecture (S1 + S2)."
+      },
+      {
+        "id": "S1-MV",
+        "name": "Multi-MW medium-voltage Power-Block",
+        "fate": "killed",
+        "pass": "P3",
+        "why": "Hits the 128–160+ week power/GSU transformer and 18–36 month MV switchgear bottleneck (probes/p3-b-supply-cost-bottlenecks.md).",
+        "taught": "Forced pivot to ≤480V / ≤1,200A LV blocks behind existing building transformers."
+      }
+    ]
+  },
+  "evidence": {
+    "probes": [
+      {
+        "id": "P1-obs",
+        "title": "Global grid & transmission baseline",
+        "file": "probes/p1-baseline-grid.md",
+        "question": "Transmission/queue baseline?",
+        "baseline": "Assumed slow",
+        "killCriterion": "N/A (observation probe)",
+        "result": "5–15 yr grid, 61-mo queue, >2,500 GW stalled, ~715–730M unserved.",
+        "label": "documented",
+        "sources": [
+          {
+            "name": "IEA, Electricity 2026 — Grids",
+            "urls": [
+              "https://www.iea.org/reports/electricity-2026/grids"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "Over 2,500 GW of renewable, large-load, and storage projects are stalled in grid queues worldwide.",
+              "Planning, permitting, and completing new grid infrastructure takes 5–15 years (7+ years for new HV lines), versus 1–5 years for solar/wind, 1–3 years for data centers, and 1–2 years for EV charging."
+            ]
+          },
+          {
+            "name": "IEA, World Energy Outlook 2026 (reported via energynews.biz)",
+            "urls": [
+              "https://energynews.biz/grid-expansion-6800-km-a-day-iea-weo-2026/"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "Global grid is ~80M km today; keeping pace over the next decade requires ~25M km of new lines + ~15M km upgraded (~6,800 km/day of new lines)."
+            ]
+          },
+          {
+            "name": "Lawrence Berkeley National Laboratory, Queued Up: 2026 Edition (data through end of 2025)",
+            "urls": [
+              "https://emp.lbl.gov/publications/queued-2026-edition-characteristics",
+              "https://escholarship.org/uc/item/5r79s9zn"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "~8,200 active US projects totaling 2,061 GW (1,312 GW generation + 749 GW storage).",
+              "Median time from interconnection request to commercial operation for projects built in 2025: 61 months (>5 years), up from 36 months in 2015 and 22 months in 2008.",
+              "Only 13% of capacity requesting interconnection in 2000–2020 reached commercial operation by end of 2025 (75% withdrawn)."
+            ]
+          },
+          {
+            "name": "IEA, World Energy Outlook 2025 — Achieving Access for All & IEA Dec 2026 update",
+            "urls": [
+              "https://www.iea.org/reports/world-energy-outlook-2025/achieving-access-for-all",
+              "https://www.iea.org/commentaries/access-to-electricity-stagnates-leaving-globally-730-million-in-the-dark"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "~715–730 million people worldwide still lack electricity access (730M in 2024; fell by 15M in 2025 per IEA Dec 2026).",
+              "IEA projects universal access gap won't close until after 2035, with 30% via mini-grids and 25% via stand-alone systems."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "P3-A",
+        "title": "Regulatory & speed gate (zero-export S1 & plug-in S2)",
+        "file": "probes/p3-a-regulatory-bypass.md",
+        "question": "Do zero-export behind-the-meter systems (S1) and plug-in balcony/socket kits (S2) legally bypass multi-year interconnection queues across US, EU, and Global South?",
+        "baseline": "Traditional transmission/interconnection takes 5–15 years globally (IEA 2026) and 61 months median in the US (LBNL Queued Up 2026).",
+        "killCriterion": "Kill S1 if zero-export BTM requires >12-month utility transmission study in >2 of 3 major regions (US, EU, Global South); kill S2 if plug-in micro-generation is banned or requires utility approval/electrician in both EU and US with no active standard/pathway.",
+        "result": "S1 passes: review shrinks from 61 months to 0–20 business days via zero-export PCS/32R or non-parallel transfer switch. S2 passes: legal in Germany/EU at 800 VA and 10 US states at 1,200–1,920 W with UL 3700 active; wattage caps confirm S2 cannot replace S1 for whole-building/C&I loads.",
+        "label": "desk-tested",
+        "sources": [
+          {
+            "name": "US Zero-Export Rulebooks — SolarRoost compilation of official tariffs",
+            "urls": [
+              "https://solarroost.com/guides/non-export-solar/"
+            ],
+            "check": "opened",
+            "findings": [
+              "PG&E Electric Rule 21 (CPUC tariff, effective Aug 29, 2025): Non-export systems go to Fast Track review (skipping 4 export engineering screens) using reverse-power relay, minimum-import relay, or certified Power Control System (UL 1741 PCS); notification-only pilot up to 30 kVA; first $5,000 of study fees waived for non-NEM solar ≤1 MW.",
+              "New York SIR (effective Oct 1, 2026): Up to 5 MW running in parallel uses Reverse Power (Function 32) + UL 1741 SB; ≤50 kW has $0 fee and 10-business-day completeness check. Systems neither designed nor operating in parallel with the grid (transfer-switch / isolated load) are excluded from SIR altogether.",
+              "Minnesota M-MIP Non-Export Booklet #5 (May 2026): Up to 100 kW AC using UL 1741 SB/SC non-export setting, UL 1741 PCS / UL 3141, or 32R relay; 10-business-day receipt + 20-business-day review."
+            ]
+          },
+          {
+            "name": "Global South (Pakistan) — NEPRA Prosumer Regulations 2026",
+            "urls": [
+              "https://www.powerpost.pk/guides/net-metering-pakistan",
+              "https://www.pricedata.pk/blog/nepra-net-billing-policy-pakistan-solar-roi"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "S.R.O. 251 (Feb 2026) cut export buyback to Rs. 11–13/kWh vs Rs. 45–56+/kWh retail import, pushing adopters toward self-consumption and zero-export CT-clamped hybrid inverters (which deploy immediately behind the meter without waiting for green meters).",
+              "Even exporting ≤25 kW systems no longer need NEPRA concurrence (Aug 2026 S.R.O. 1330; DISCO review ~60–65 working days)."
+            ]
+          },
+          {
+            "name": "EU/Germany plug-in balcony solar & zero-export",
+            "urls": [
+              "https://actec.eu/en/guides/balcony-power-plant-rules",
+              "https://move.pv8.ai/rules/DE"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "Germany permits plug-in balcony solar up to 800 VA inverter / 2,000 Wp panels with simple online registration (Marktstammdatenregister), no utility approval, and no electrician.",
+              "Zero-export (\"Nulleinspeisung\") and limited-export connections are established grid-bypass paths."
+            ]
+          },
+          {
+            "name": "US plug-in balcony solar — 10 states + UL 3700",
+            "urls": [
+              "https://www.solargenreview.com/articles/plug-in-balcony-solar-us",
+              "https://balconysolaratlas.com/states/",
+              "https://wattporch.com/utah-plug-in-solar-law/"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "10 US states have signed plug-in solar laws exempting certified kits from utility interconnection agreements, fees, and approval: Utah HB 340 (effective May 7, 2025, 1,200 W), Maryland, Vermont, Maine (effective July 2026, 1,200 W), Colorado HB26-1007 (effective Aug 2026 / Jan 2027, 1,920 W), plus California SB 868, Virginia, and New Jersey (effective Jan–Mar 2027, 1,200 W).",
+              "UL 3700 safety standard for plug-in solar is published; first UL 3700-certified microinverter (Hoymiles) announced July 2026."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "P3-B",
+        "title": "5-year global supply chain, cost, switchgear & lull economics",
+        "file": "probes/p3-b-supply-cost-bottlenecks.md",
+        "question": "Can 2025–2026 global PV/LFP manufacturing capacity, installed costs, and electrical equipment lead times deliver S1/S2 within 5 years at grid/diesel parity—and what do multi-day weather lulls do to economics?",
+        "baseline": "Retail utility electricity ($0.12–$0.35/kWh US/EU); weak-grid backup diesel ($0.45–$0.50/kWh in Nigeria, Lebanon, Morocco); 5–15 yr transmission buildout.",
+        "killCriterion": "Kill S1/S2 if (a) hard \u003c1 TW/yr factory bottleneck, OR (b) solar+LFP cost exceeds local grid/diesel parity by >50%, OR (c) required switchgear/transformer lead times exceed 24 months.",
+        "result": "Supply chain & parity pass (>200% global factory capacity; $0.107/kWh turnkey solar+LFP beats diesel and retail grid). MV/HV hardware fails the 24-month kill criterion for multi-MW S1: power transformers (128–160 wk) and MV data center gear (18–36 mo) force S1 to stay strictly at low-voltage (≤480V / 400V 3-phase) modular building blocks behind existing site transformers, with LFP sized strictly for daily cycling.",
+        "label": "desk-tested",
+        "sources": [
+          {
+            "name": "Battery Pack Prices — BloombergNEF 2026 Battery Price Survey (Dec 1, 2026)",
+            "urls": [
+              "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
+            ],
+            "check": "opened",
+            "findings": [
+              "Global average battery pack rose 5% in 2026 to $117/kWh, but LFP packs averaged $88/kWh (cells $58/kWh) and stationary storage racks averaged $89/kWh (still the cheapest segment despite a 23% 2026 uptick).",
+              "Regional tariff divergence: China $88/kWh, India $121/kWh, Europe $130/kWh, North America $145/kWh (+16% YoY due to tariffs/localization)."
+            ]
+          },
+          {
+            "name": "Global Manufacturing Capacity — BNEF (May 2026) & IEA (Dec 2026)",
+            "urls": [
+              "https://about.bnef.com/insights/clean-energy/global-clean-energy-trade-rebounds-to-479-billion-in-2025-despite-tariffs-and-geopolitical-turmoil-bloombergnef/",
+              "https://azgreenmagazine.com/iea-cop28-tripling-renewables-2026-update/"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "Global clean-tech manufacturing capacity already exceeds 200% of global demand across the value chain; 693 GW of renewables added in 2025 alone."
+            ]
+          },
+          {
+            "name": "Solar + LFP Storage LCOS & Cycling Sensitivity — Earth Energy Log / Ember (Nov 2026)",
+            "urls": [
+              "https://earthenergylog.com/articles/battery-storage-lcos-2026"
+            ],
+            "check": "opened",
+            "findings": [
+              "Turnkey BESS capex outside US/China: $125/kWh ($75 equipment + $50 EPC/grid), yielding storage-only LCOS of $65/MWh ($0.065/kWh) at 80% daily cycle, 20-yr life, 90% RTE.",
+              "Adding $40/MWh ($0.04/kWh) solar charging yields $107/MWh ($0.107/kWh) dispatchable solar+LFP—well below weak-grid diesel ($0.45–$0.50/kWh) and below US/EU retail grid tariffs ($0.13–$0.35/kWh).",
+              "Critical lull constraint: Halving battery utilization (40% daily cycle instead of 80%) doubles storage LCOS from $62.7 to $125.4/MWh ($169.8/MWh with charging). Batteries cannot economically sit idle for rare multi-day winter/monsoon lulls."
+            ]
+          },
+          {
+            "name": "Weak-grid diesel vs on-site solar — Barouk Energy",
+            "urls": [
+              "https://barouk.energy/market-context"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "Weak-grid diesel $0.45–$0.50/kWh in Nigeria/Lebanon/Morocco vs $0.08–$0.09/kWh on-site solar."
+            ]
+          },
+          {
+            "name": "Transformer & Switchgear Lead Times — LoadAtlas / Wood Mackenzie / US DOE (Nov 2026)",
+            "urls": [
+              "https://theloadatlas.com/guides/transformer-switchgear-lead-times/"
+            ],
+            "check": "opened",
+            "findings": [
+              "Generator step-up transformers: >160 weeks (Q1 2026, Reuters/WoodMac).",
+              "Power transformers: 128 weeks (~2.5 yrs, Q2 2025; +77% price since 2019; 30% supply deficit).",
+              "High-voltage circuit breakers: 125 weeks (H2 2025).",
+              "Distribution transformers: 1–2+ years (US DOE).",
+              "Medium-voltage switchgear: 44 weeks (~10 mo average Q2 2025; critical data center gear 18–36 months per WoodMac Apr 2026)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "P4-A",
+        "title": "LV addressable share, LV gear lead times & soft-cost gap",
+        "file": "probes/p4-a-lv-share-softcosts.md",
+        "question": "(1) What share of global electricity demand sits at building/LV scale (S1-LV + S2) vs heavy industry? (2) Do LV panelboards/switchboards avoid the 44–160 wk MV/HV bottleneck? (3) How big is the soft-cost penalty across markets?",
+        "baseline": "S1-LV + S2 must address >40% of global electricity demand and avoid >18-month LV gear waits; otherwise downgrade to a niche residential patch.",
+        "killCriterion": "Downgrade S1-LV + S2 to niche if (a) buildings/LV loads are \u003c40% of global electricity demand, OR (b) LV panelboards/inverters have >18-month global lead times.",
+        "result": "Passes both kill criteria (>50% global electricity share; 14–19 wk LV panelboard lead times). Refinement: cap S1-LV blocks at ≤1,200A / ≤250 kW (panelboard class, not >1,200A custom LV switchgear) and prioritize factory-packaged + plug-in formats to crush the 3x US soft-cost gap.",
+        "label": "desk-tested",
+        "sources": [
+          {
+            "name": "Global Electricity Share of Buildings — IEA",
+            "urls": [
+              "https://www.iea.org/commentaries/more-efficient-and-flexible-buildings-are-key-to-clean-energy-transitions"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "Buildings (residential + commercial) account for more than half (>50%) of global final electricity demand (and ~30% of final energy consumption).",
+              "Moving building loads to local-first LV generation directly addresses the majority of global electricity demand and frees existing transmission headroom for heavy industry."
+            ]
+          },
+          {
+            "name": "LV Panelboard & Switchboard Lead Times — Open Factory / Schneider Electric Lead Times Guide (Oct 2, 2026)",
+            "urls": [
+              "https://open-factory.com/lead-times/power-panelboard/"
+            ],
+            "check": "opened",
+            "findings": [
+              "Assembled LV power panelboards (Schneider I-Line): 14 to 19 weeks (~3.5–4.5 months)—roughly 8x faster than 128–160+ week power/GSU transformers.",
+              "Large custom LV switchgear (>1,200A) still runs ~50 weeks per Open Factory's Lead-Time Monitor, confirming S1-LV must stay at ≤1,200A / ≤250 kW standardized modular panelboard blocks."
+            ]
+          },
+          {
+            "name": "International Soft-Cost Gap — Boston University / IEA (July 2025) & LBNL Distributed Solar & Storage 2026 Update (Aug 2026)",
+            "urls": [
+              "https://www.bu.edu/eci/files/2025/07/Intnatl-Cost-Comparisons-final.pdf",
+              "https://emp.lbl.gov/sites/default/files/2026-08/Distributed%20Solar%20%26%20Storage-2026%20Data%20Update_FINAL.pdf",
+              "https://earthenergylog.com/articles/solar-panel-price-forecast-2026-2030"
+            ],
+            "check": "excerpted",
+            "findings": [
+              "Residential solar installed cost: $0.82/W in Australia vs $2.53–$3.60/W in the US (3x higher), driven primarily by soft costs (customer acquisition, permitting, interconnection, custom labor, financing fees).",
+              "Confirms why pre-wired factory-packaged S1-LV blocks and zero-permit UL 3700 plug-in S2 kits are essential to delete soft costs in high-wage markets."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "spread": {
+    "giveSellLabel": "proposed",
+    "giveAway": [
+      "Open reference single-line diagrams for ≤250 kW zero-export LV Power-Blocks",
+      "State/country zero-export & UL 3700 regulatory playbooks",
+      "Thermal load-shifting controller firmware",
+      "Daily-cycling sizing calculators"
+    ],
+    "sell": [
+      "Pre-wired, UL-certified factory-skidded S1-LV hardware blocks (deleting US soft costs)",
+      "Turnkey UL 3700 S2 retail kits",
+      "PAYGo / appliance-leasing financing for weak-grid and off-grid markets"
+    ],
+    "whoCopies": [
+      "Commercial facility managers stuck in utility queues",
+      "Weak-grid factories/clinics replacing $0.45–$0.50/kWh diesel",
+      "Solar installers pivoting from shrinking net-metering markets (e.g., Pakistan's 2026 net-billing shift)",
+      "Renters buying retail UL 3700 kits"
+    ],
+    "easyToCopy": [
+      "No utility franchise battles",
+      "No new transmission rights-of-way",
+      "Off-the-shelf commodity PV/LFP supply chains",
+      "Immediate bill/diesel payback"
+    ],
+    "whereTheyGather": [
+      "Electrical contractor & solar installer networks",
+      "Commercial real-estate/facility-management associations",
+      "Weak-grid industrial chambers",
+      "Consumer-electronics/hardware retail channels"
+    ],
+    "bugReport": {
+      "title": "CIVILIZATION BUG REPORT #2",
+      "fields": [
+        {
+          "key": "AFFECTED SYSTEM",
+          "value": "Global electric power transmission and interconnection"
+        },
+        {
+          "key": "EXPECTED BEHAVIOR",
+          "value": "A home, clinic, factory, or town can generate and use affordable local electricity on demand without waiting years for distant high-voltage wires."
+        },
+        {
+          "key": "ACTUAL BEHAVIOR",
+          "value": "Over 2,500 GW of power projects are stuck in grid queues globally, US projects wait a median of 61 months with only 13% built, power transformers take 2.5–3+ years, ~715–730M people remain without electricity, and weak-grid businesses burn $0.45–$0.50/kWh diesel (documented, IEA/LBNL/WoodMac/Barouk 2025–2026)."
+        },
+        {
+          "key": "STATUS",
+          "value": "Desk-tested two-tier local-first workaround (zero-export low-voltage building power blocks + plug-in UL 3700 appliance kits); next step is a 90-day field pilot measuring real permitting speed and installed cost."
+        }
+      ]
+    },
+    "quips": [
+      "Waiting five years for a transmission permit to burn sunlight falling on your own roof is like waiting for a cross-country aqueduct before installing a rain barrel.",
+      "Power transformers take three years to deliver; the transformer already bolted to the side of your building takes zero days.",
+      "One power wire crossing a property line wakes up a century of utility monopoly law. Stay behind the meter and the queue disappears.",
+      "US rooftop solar costs three times Australia's—not because the sun is different, but because the paperwork is."
+    ],
+    "script": [
+      {
+        "time": "00–03",
+        "line": "The world needs six thousand eight hundred kilometers of power lines daily."
+      },
+      {
+        "time": "03–06",
+        "line": "High-voltage lines take seven years, and big transformers take three."
+      },
+      {
+        "time": "06–09",
+        "line": "So stop building new substations. Stay behind the building's existing transformer."
+      },
+      {
+        "time": "09–13",
+        "line": "Pair zero-export solar and daily batteries with plug-in apartment kits."
+      },
+      {
+        "time": "13–16",
+        "line": "Desk-tested rules cut five-year grid waits down to weeks."
+      },
+      {
+        "time": "16–20",
+        "line": "REVOLUTIONIZE ANYTHING. Free. Bring your own AI."
+      }
+    ],
+    "imageCards": [
+      {
+        "principle": "CHECK-VALVE POWER",
+        "line": "Never export a watt, skip the five-year grid queue."
+      },
+      {
+        "principle": "STAY LOW-VOLTAGE",
+        "line": "Big transformers take 160 weeks. The one on your building is already there."
+      },
+      {
+        "principle": "APPLIANCE-GRADE SOLAR",
+        "line": "Plug it in like a microwave. Skip the deed, the permit, and the 3x markup."
+      }
+    ],
+    "loopLog": [
+      "Pass 1: Documented the 5–15 year transmission bottleneck and sketched five distinct local-first patterns from plumbing check-valves to cellular autonomy.",
+      "Pass 2: Killed neighbor-to-neighbor grids (utility monopoly laws) and standalone load shifting; stacked survivors into a commercial zero-export power block and a plug-in appliance kit.",
+      "Pass 3: Desk-tested real 2026 tariffs, battery prices, and transformer lead times—which killed multi-megawatt local units (128–160 week transformer wait) and forced a pivot to low-voltage blocks behind existing building transformers plus daily-cycled batteries.",
+      "Pass 4: Confirmed buildings use >50% of global electricity and low-voltage panelboards ship in 14–19 weeks, capped block size at standard panelboard limits, and flagged US soft costs and seasonal lulls as open gaps."
+    ],
+    "moments": [
+      {
+        "pass": "P1",
+        "text": "The world needs 6,800 km of new power lines every day for a decade, yet high-voltage lines take 7+ years to build",
+        "type": "friction",
+        "label": "documented (IEA 2026)"
+      },
+      {
+        "pass": "P1",
+        "text": "Only 13% of power-plant capacity that joined US grid queues from 2000–2020 ever got built; the median wait hit 61 months",
+        "type": "friction",
+        "label": "documented (LBNL 2026)"
+      },
+      {
+        "pass": "P2",
+        "text": "Killed neighbor-to-neighbor power sharing across property lines: one wire crossing a lot line triggers 100-year-old utility monopoly laws",
+        "type": "kill",
+        "label": "proposed"
+      },
+      {
+        "pass": "P3",
+        "text": "Killed multi-megawatt local power plants after checking real lead times: large power transformers now take 128–160+ weeks (2.5–3+ years)",
+        "type": "surprise / kill",
+        "label": "desk-tested (Wood Mackenzie / US DOE 2026)"
+      },
+      {
+        "pass": "P3",
+        "text": "Staying at building voltage (under 480V) behind existing transformers cuts electrical panel lead times to 14–19 weeks and utility review to 0–20 business days",
+        "type": "result",
+        "label": "desk-tested (Schneider Electric / NY & MN tariffs 2026)"
+      },
+      {
+        "pass": "P3",
+        "text": "Ten US states legalized plug-in balcony solar kits (1,200–1,920W) in 2025–2026 with a new safety standard (UL 3700) and zero utility approval",
+        "type": "surprise",
+        "label": "documented (2026 state trackers)"
+      },
+      {
+        "pass": "P4",
+        "text": "US rooftop solar costs 3x Australia ($2.53–$3.60/W vs $0.82/W) because of paperwork and labor, not hardware",
+        "type": "friction",
+        "label": "documented (BU/IEA 2025, LBNL 2026)"
+      }
+    ]
+  },
+  "action_path": {
+    "forWhom": "Anyone who does not control the grid: a builder or installer, a commercial building owner, or a renter or advocate. The run was blank slate / global, so the path is split by vantage point.",
+    "label": "proposed",
+    "thisWeek": {
+      "actions": [
+        {
+          "text": "Name your vantage point: builder or installer, building owner, or renter or advocate. None of them needs the utility or a transmission project to move."
+        },
+        {
+          "text": "Building owner or installer: read one real building's main panel and service transformer rating, and note whether it is at or under 480V and 1,200A. This tests the riskiest assumption, that local power can sit behind equipment the building already has."
+        },
+        {
+          "text": "Renter or advocate: check whether plug-in solar is allowed where you live. The run found it allowed in Germany (800 VA) and in 10 US states (1,200–1,920W, UL 3700, no utility interconnection agreement); it is unknown in the other 40 US states."
+        }
+      ]
+    },
+    "first30Days": {
+      "actions": [
+        {
+          "text": "Building owner or installer: line up one site behind an existing 480V or 400V transformer, such as a cold-storage warehouse or weak-grid clinic, and specify one 50–100 kW zero-export low-voltage block, using certified zero-export control or a non-parallel transfer switch."
+        },
+        {
+          "text": "Renter: where plug-in solar is allowed, set up one listed kit on a balcony, yard, or roof and plug it into a standard outlet, or run fridge, router, and fan loads through its backup pass-through."
+        },
+        {
+          "text": "Write down the baseline before starting: today's electricity or diesel cost per kWh, and the days the permit or utility review actually takes."
+        }
+      ],
+      "go": "The site stays at or under 480V and 1,200A and can use zero-export or a non-parallel switch, or the plug-in kit is listed and allowed locally.",
+      "kill": "The site needs a new medium-voltage transformer, medium-voltage switchgear, or an export interconnection, or local rules or the landlord block plug-in solar."
+    },
+    "days31to90": {
+      "actions": [
+        {
+          "text": "Run the 90-day pilot on the one 50–100 kW block and record permitting days, total installed cost per watt (tracking soft costs), daily battery cycle use, and the share of load shifted to thermal or batch uses."
+        },
+        {
+          "text": "Package the measured results and publish the first Civilization Bug Report from this run's content pack."
+        },
+        {
+          "text": "Give away the open single-line diagrams, zero-export and plug-in rule playbooks, load-shifting firmware, and sizing calculator. Offer for sale pre-wired certified blocks, retail plug-in kits, and pay-as-you-go or appliance-lease financing."
+        }
+      ]
+    },
+    "entryWedge": {
+      "note": "You don't need to own the grid or wait for new transmission. The opening is on the customer's side of a transformer or wall outlet that already exists.",
+      "wedges": [
+        {
+          "who": "Builder / installer",
+          "move": "Offer zero-export low-voltage blocks behind transformers that buildings already have, sized at or under 480V and 1,200A so no new power transformer or custom switchboard is needed, and share the open diagrams."
+        },
+        {
+          "who": "Commercial building owner",
+          "move": "Host one block on your own building service. You decide what happens on your side of the meter; zero-export keeps you out of the export interconnection queue."
+        },
+        {
+          "who": "Renter / advocate",
+          "move": "Use a listed plug-in kit where it is legal, with no electrician, permit, or deed needed. Where it isn't legal yet, publish the bug report and ask for plug-in rules, without waiting on a utility."
+        }
+      ]
+    }
+  }
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  function readData() {
+    var el = document.getElementById("run-data");
+    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  }
+  var data = readData();
+
+  function h(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.slice(0, 2) === "on" && typeof v === "function") node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? "" : v);
+    });
+    (Array.isArray(children) ? children : children == null ? [] : [children]).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      node.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+    });
+    return node;
+  }
+  function arr(x) { return Array.isArray(x) ? x : []; }
+  function slug(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function labelTag(label) {
+    if (!label) return null;
+    var base = slug(String(label).split(/[\s(]/)[0]);
+    return h("span", { class: "tag " + base, text: label, title: "Claim label" });
+  }
+  function checkTag(check) {
+    if (!check) return null;
+    return h("span", { class: "tag check-" + slug(check), text: check, title: "Source check: opened, excerpted, or recalled" });
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || "")) ? u : null; }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+
+  if (!data) {
+    document.getElementById("main").appendChild(h("div", { class: "empty", text: "The embedded run data is missing or not valid JSON." }));
+    return;
+  }
+
+  var meta = data.meta || {};
+  var summary = data.summary || {};
+  document.title = "revolutionize-anything · " + (meta.title || meta.runId || "report");
+
+  /* ---------- top badges ---------- */
+  var badges = document.getElementById("badges");
+  if (meta.runId) badges.appendChild(h("span", { class: "badge", text: meta.runId }));
+  if (meta.passesRun != null) badges.appendChild(h("span", { class: "badge" }, [String(meta.passesRun) + " passes"]));
+  if (meta.evidenceLevel) badges.appendChild(h("span", { class: "badge ev" }, ["evidence ", h("b", { text: meta.evidenceLevel })]));
+  if (meta.status) badges.appendChild(h("span", { class: "badge" }, [h("span", { class: "dot" }), h("b", { text: meta.status })]));
+
+  /* ---------- hero ---------- */
+  var hero = document.getElementById("hero");
+  hero.appendChild(h("p", { class: "eyebrow", text: "Run report · 30-second summary" }));
+  hero.appendChild(h("h1", { id: "run-title", text: meta.title || "Untitled run" }));
+  if (summary.friction) hero.appendChild(h("p", { class: "friction" }, [h("b", { text: "Starting friction. " }), summary.friction]));
+
+  var answerCard = h("div", { class: "card answer" }, [h("p", { class: "label", text: "The breakthrough" })]);
+  arr(summary.answer).forEach(function (s) { answerCard.appendChild(h("p", { text: s })); });
+  if (summary.absurdity) answerCard.appendChild(h("blockquote", { class: "absurdity" }, [summary.absurdity, h("cite", { text: "Absurdity test" })]));
+
+  var sideCard = h("div", { class: "card" }, [h("p", { class: "label", text: "What disappears" })]);
+  var chips = h("div", { class: "chips" });
+  arr(summary.disappears).forEach(function (d) { chips.appendChild(h("span", { class: "chip", text: d })); });
+  sideCard.appendChild(chips);
+  if (summary.objective) {
+    sideCard.appendChild(h("p", { class: "label", text: "Real objective", style: "margin-top:22px" }));
+    sideCard.appendChild(h("p", { text: summary.objective, style: "margin:0;color:#d1d5db;font-size:14px" }));
+  }
+  hero.appendChild(h("div", { class: "summary" }, [answerCard, sideCard]));
+
+  var wp = arr(summary.wholeProblem);
+  if (wp.length) {
+    var counts = { met: 0, "partly met": 0, dropped: 0 };
+    wp.forEach(function (n) { if (counts[n.status] != null) counts[n.status]++; });
+    var tally = counts.met + " met · " + counts["partly met"] + " partly met · " + counts.dropped + " dropped";
+    var grid = h("div", { class: "wpc-grid" });
+    wp.forEach(function (n) {
+      var cls = n.status === "met" ? "met" : n.status === "dropped" ? "dropped" : "partly";
+      grid.appendChild(h("details", { class: "need" }, [
+        h("summary", {}, [h("span", { class: "pill " + cls, text: n.status }), h("span", { class: "need-name", text: n.need })]),
+        h("div", { class: "need-detail", text: n.detail || "" })
+      ]));
+    });
+    hero.appendChild(h("div", { class: "card wpc" }, [
+      h("div", { class: "wpc-head" }, [h("p", { class: "label", text: "Whole-problem check" }), h("span", { class: "wpc-tally", text: tally })]),
+      grid,
+      h("p", { class: "hint", text: "Open any item to see why.", style: "margin:12px 0 0" })
+    ]));
+  }
+
+  /* ---------- actionable path: presence ---------- */
+  var actionPath = data.action_path || data.actionPath || null;
+  function hasPath(ap) {
+    if (!ap || typeof ap !== "object") return false;
+    var hz = [ap.thisWeek, ap.first30Days, ap.days31to90].some(function (x) {
+      return x && (arr(x.actions).length || x.go || x.kill);
+    });
+    var ew = ap.entryWedge && (ap.entryWedge.note || arr(ap.entryWedge.wedges).length);
+    return !!(hz || ew);
+  }
+  var pathPresent = hasPath(actionPath);
+  var firstMove = summary.firstMove || (actionPath && actionPath.firstMove) || "";
+  if (firstMove) {
+    var fm = h("div", { class: "first-move" }, [
+      h("p", { class: "label", text: "First move this week" }),
+      h("p", { class: "fm-text" }, [firstMove + " ", labelTag((actionPath && actionPath.label) || "proposed")])
+    ]);
+    if (pathPresent) {
+      var link = h("a", { class: "fm-link", href: "#path", text: "See the full path →" });
+      link.addEventListener("click", function (e) {
+        var i = tabs.findIndex(function (x) { return x.id === "path"; });
+        if (i >= 0) { e.preventDefault(); activate(i, true); document.getElementById("tab-path").focus(); }
+      });
+      fm.appendChild(link);
+    }
+    hero.appendChild(fm);
+  }
+
+  /* ---------- copy helper ---------- */
+  function copyText(text, btn) {
+    function done(ok) {
+      var original = btn.getAttribute("data-label") || "Copy";
+      btn.textContent = ok ? "Copied" : "Copy failed";
+      btn.classList.toggle("copied", ok);
+      setTimeout(function () { btn.textContent = original; btn.classList.remove("copied"); }, 1600);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && window.isSecureContext !== false) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+  function copyBtn(getText, label) {
+    var b = h("button", { class: "copy-btn", type: "button", "data-label": label || "Copy", "aria-label": (label || "Copy") + " to clipboard", text: label || "Copy" });
+    b.addEventListener("click", function () { copyText(getText(), b); });
+    return b;
+  }
+
+  /* ---------- panels ---------- */
+  var main = document.getElementById("main");
+  var solution = data.solution || {};
+  var loop = data.loop || {};
+  var evidence = data.evidence || {};
+  var spread = data.spread || {};
+
+  function sectionHead(title, lead) {
+    return [h("h2", { text: title }), lead ? h("p", { class: "section-lead", text: lead }) : null];
+  }
+
+  function renderSolution() {
+    var p = h("div", {});
+    sectionHead("Solution & steps", solution.lead).forEach(function (n) { if (n) p.appendChild(n); });
+    var tiers = h("div", { class: "tiers" });
+    arr(solution.tiers).forEach(function (t) {
+      var card = h("article", { class: "card tier" });
+      card.appendChild(h("div", { class: "tier-head" }, [
+        h("h3", { text: t.name }),
+        h("span", {}, [t.id ? h("span", { class: "tier-id", text: t.id }) : null])
+      ]));
+      if (t.forWhom) card.appendChild(h("p", { class: "for", text: t.forWhom }));
+      if (t.description) card.appendChild(h("p", { class: "desc" }, [t.description + " ", labelTag(t.label)]));
+      if (arr(t.disappears).length) {
+        var c = h("div", { class: "chips" });
+        t.disappears.forEach(function (d) { c.appendChild(h("span", { class: "chip", text: d })); });
+        card.appendChild(h("div", {}, [h("p", { class: "sub", text: "What disappears" }), c]));
+      }
+      if (arr(t.stacked).length) {
+        var ul = h("ul", { class: "clean stack" });
+        t.stacked.forEach(function (s) { ul.appendChild(h("li", { text: s })); });
+        card.appendChild(h("div", {}, [h("p", { class: "sub", text: "Stacked functions" }), ul]));
+      }
+      if (arr(t.steps).length) {
+        var ol = h("ol", { class: "steps-list" });
+        t.steps.forEach(function (s) {
+          var text = typeof s === "string" ? s : s.text;
+          var lab = typeof s === "string" ? null : s.label;
+          ol.appendChild(h("li", {}, [text + " ", labelTag(lab)]));
+        });
+        card.appendChild(h("details", { class: "steps" }, [h("summary", { text: "How to reproduce" }), ol]));
+      }
+      tiers.appendChild(card);
+    });
+    p.appendChild(tiers);
+
+    if (arr(solution.gates).length) {
+      var g = h("div", { class: "gates" });
+      solution.gates.forEach(function (gate) {
+        var st = slug(gate.status);
+        var cls = st.indexOf("fail") === 0 ? "fail" : st.indexOf("pass") === 0 && st === "pass" ? "pass" : "unknown";
+        g.appendChild(h("div", { class: "gate" }, [
+          h("div", { class: "gate-head" }, [h("h3", { text: gate.name }), h("span", { class: "pill " + cls, text: gate.status })]),
+          h("p", { text: gate.detail })
+        ]));
+      });
+      p.appendChild(h("div", { class: "block" }, [h("h3", { class: "block-title", text: "Gates · safety, legality, feasibility" }), g]));
+    }
+
+    var nft = solution.nextFieldTest;
+    if (nft) {
+      var c = h("div", { class: "callout" }, [h("p", { class: "label", text: "Next field test" })]);
+      if (nft.title) c.appendChild(h("h3", {}, [nft.title + " ", labelTag(nft.label)]));
+      if (nft.text) c.appendChild(h("p", { text: nft.text, style: "color:#d1d5db" }));
+      if (arr(nft.measure).length) {
+        var ul = h("ul", {});
+        nft.measure.forEach(function (m) { ul.appendChild(h("li", { text: m })); });
+        c.appendChild(ul);
+      }
+      p.appendChild(c);
+    }
+    if (arr(solution.openQuestions).length) {
+      var oq = h("ol", { class: "steps-list" });
+      solution.openQuestions.forEach(function (q) { oq.appendChild(h("li", { text: q })); });
+      p.appendChild(h("div", { class: "block" }, [h("h3", { class: "block-title", text: "Open questions" }), oq]));
+    }
+    return p;
+  }
+
+  function renderLoop() {
+    var p = h("div", {});
+    sectionHead("Loop & kills", "How the answer changed from pass to pass. Select a pass to expand it.").forEach(function (n) { if (n) p.appendChild(n); });
+    var tl = h("ol", { class: "timeline" });
+    arr(loop.passes).forEach(function (ps, i) {
+      var bodyId = "pass-body-" + ps.n;
+      var li = h("li", { class: "pass" + (i === arr(loop.passes).length - 1 ? " open" : "") });
+      li.appendChild(h("div", { class: "pass-dot", text: String(ps.n), "aria-hidden": "true" }));
+      var content = h("div", { class: "pass-content" });
+      if (ps.summary) content.appendChild(h("p", { text: ps.summary }));
+      if (arr(ps.candidates).length) {
+        var cl = h("div", { class: "cand-list" });
+        ps.candidates.forEach(function (c) {
+          cl.appendChild(h("span", { class: "cand " + slug(c.status), title: c.status }, [h("b", { text: c.id }), c.name]));
+        });
+        content.appendChild(cl);
+      }
+      if (ps.yield) content.appendChild(h("div", { class: "yield" }, [h("b", { text: "Yield. " }), ps.yield]));
+      var btn = h("button", { class: "pass-toggle", type: "button", "aria-expanded": li.classList.contains("open") ? "true" : "false", "aria-controls": bodyId }, [
+        h("span", {}, [h("span", { class: "pass-kicker", text: "Pass " + ps.n + (ps.name ? " · " + ps.name : "") }), h("span", { class: "pass-headline", text: ps.headline || "" })]),
+        h("span", { class: "chev", "aria-hidden": "true", text: "+" })
+      ]);
+      btn.addEventListener("click", function () {
+        var open = li.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      li.appendChild(h("div", { class: "pass-card" }, [btn, h("div", { class: "pass-body", id: bodyId }, [h("div", { class: "pass-inner" }, [content])])]));
+      tl.appendChild(li);
+    });
+    p.appendChild(tl);
+
+    if (arr(loop.kills).length) {
+      var kl = h("div", { class: "kills" });
+      loop.kills.forEach(function (k) {
+        kl.appendChild(h("div", { class: "kill" }, [
+          h("div", { class: "kill-id" }, [
+            h("span", { class: "kid", text: k.id }),
+            h("span", { class: "kname", text: k.name }),
+            h("span", { class: "fate " + slug(k.fate), text: k.fate + (k.pass ? " · " + k.pass : "") })
+          ]),
+          h("div", {}, [
+            h("p", { text: k.why }),
+            k.taught ? h("p", { class: "taught" }, [h("b", { text: "What it taught. " }), k.taught]) : null
+          ])
+        ]));
+      });
+      p.appendChild(h("div", { class: "block" }, [
+        h("h3", { class: "block-title", text: "Killed, parked & superseded · kept on record" }),
+        kl
+      ]));
+    }
+    return p;
+  }
+
+  function renderEvidence() {
+    var p = h("div", {});
+    sectionHead("Evidence & receipts", "Every probe, its kill criterion, and the sources behind it.").forEach(function (n) { if (n) p.appendChild(n); });
+    p.appendChild(h("div", { class: "legend" }, [
+      h("span", { text: "Source check:" }), checkTag("opened"), h("span", { text: "page read in full" }),
+      checkTag("excerpted"), h("span", { text: "search excerpt read" }),
+      checkTag("recalled"), h("span", { text: "from memory, not checked" })
+    ]));
+    var list = h("div", { class: "probes" });
+    arr(evidence.probes).forEach(function (pr) {
+      var card = h("article", { class: "probe" });
+      card.appendChild(h("div", { class: "probe-head" }, [
+        h("div", { class: "probe-title" }, [h("span", { class: "probe-id", text: pr.id }), h("h3", { text: pr.title })]),
+        labelTag(pr.label)
+      ]));
+      if (pr.question) card.appendChild(h("p", { class: "q", text: pr.question }));
+      var kv = h("dl", { class: "kv" });
+      if (pr.baseline) kv.appendChild(h("div", {}, [h("dt", { text: "Baseline" }), h("dd", { text: pr.baseline })]));
+      if (pr.killCriterion) kv.appendChild(h("div", {}, [h("dt", { text: "Kill criterion (written first)" }), h("dd", { text: pr.killCriterion })]));
+      if (pr.file) kv.appendChild(h("div", {}, [h("dt", { text: "Probe file" }), h("dd", { text: pr.file, style: "font-family:var(--mono);font-size:12px" })]));
+      if (kv.children.length) card.appendChild(kv);
+      if (pr.result) card.appendChild(h("p", { class: "result" }, [h("b", { text: "Result. " }), pr.result]));
+      if (arr(pr.sources).length) {
+        var ul = h("ul", { class: "sources" });
+        pr.sources.forEach(function (s) {
+          var urls = arr(s.urls).map(safeUrl).filter(Boolean);
+          var nameNode = urls.length ? h("a", { href: urls[0], target: "_blank", rel: "noopener noreferrer", text: s.name }) : h("span", { text: s.name });
+          var left = h("div", {}, [h("div", { class: "src-name" }, [nameNode])]);
+          if (urls.length) {
+            var uu = h("div", { class: "src-urls" });
+            urls.forEach(function (u, i) { uu.appendChild(h("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: (urls.length > 1 ? "[" + (i + 1) + "] " : "") + hostOf(u) })); });
+            left.appendChild(uu);
+          }
+          if (arr(s.findings).length) {
+            var f = h("ul", { class: "src-findings" });
+            s.findings.forEach(function (x) { f.appendChild(h("li", { text: x })); });
+            left.appendChild(f);
+          }
+          ul.appendChild(h("li", {}, [left, h("div", { class: "src-tags" }, [checkTag(s.check)])]));
+        });
+        card.appendChild(ul);
+      }
+      list.appendChild(card);
+    });
+    p.appendChild(list);
+    return p;
+  }
+
+  function renderSpread() {
+    var p = h("div", {});
+    sectionHead("Spread & content pack", "How it spreads without us, and ready-to-use content from this run.").forEach(function (n) { if (n) p.appendChild(n); });
+    function listCard(title, items, cls) {
+      var ul = h("ul", { class: "clean" });
+      arr(items).forEach(function (x) { ul.appendChild(h("li", { text: x })); });
+      return h("div", { class: "card col-card " + cls }, [h("h3", {}, [title, " ", labelTag(spread.giveSellLabel)]), ul]);
+    }
+    if (arr(spread.giveAway).length || arr(spread.sell).length) {
+      p.appendChild(h("div", { class: "two-col" }, [listCard("Give away", spread.giveAway, "give"), listCard("Sell", spread.sell, "sell")]));
+    }
+    var notes = h("div", { class: "spread-notes" });
+    [["Who copies it", spread.whoCopies], ["What makes it easy to copy", spread.easyToCopy], ["Where they gather", spread.whereTheyGather]].forEach(function (pair) {
+      if (!arr(pair[1]).length) return;
+      var ul = h("ul", { class: "clean" });
+      pair[1].forEach(function (x) { ul.appendChild(h("li", { text: x })); });
+      notes.appendChild(h("div", { class: "card" }, [h("p", { class: "label", text: pair[0] }), ul]));
+    });
+    if (notes.children.length) p.appendChild(notes);
+
+    var cg = h("div", { class: "content-grid" });
+    var br = spread.bugReport;
+    if (br) {
+      var lines = [br.title || "CIVILIZATION BUG REPORT"];
+      arr(br.fields).forEach(function (f) { lines.push(f.key + ": " + f.value); });
+      var pre = h("pre", { class: "copy-src", text: lines.join("\n") });
+      cg.appendChild(h("div", { class: "copy-card" }, [h("div", { class: "copy-head" }, [h("p", { class: "label", text: "Civilization Bug Report" }), copyBtn(function () { return lines.join("\n"); })]), pre]));
+    }
+    if (arr(spread.quips).length) {
+      var ql = h("ul", { class: "quip-list" });
+      spread.quips.forEach(function (q) { ql.appendChild(h("li", {}, [h("span", { text: q }), copyBtn(function () { return q; })])); });
+      cg.appendChild(h("div", { class: "copy-card" }, [h("div", { class: "copy-head" }, [h("p", { class: "label", text: "Quips" }), copyBtn(function () { return spread.quips.map(function (q) { return "- " + q; }).join("\n"); }, "Copy all")]), ql]));
+    }
+    if (arr(spread.script).length) {
+      var sc = h("div", { class: "script" });
+      spread.script.forEach(function (b, i) {
+        sc.appendChild(h("div", { class: "beat" + (i === spread.script.length - 1 ? " end" : "") }, [h("span", { class: "t", text: b.time }), h("span", { class: "line", text: b.line })]));
+      });
+      var scriptText = function () { return spread.script.map(function (b) { return b.time + " " + b.line; }).join("\n"); };
+      cg.appendChild(h("div", { class: "copy-card" }, [h("div", { class: "copy-head" }, [h("p", { class: "label", text: "20-second script" }), copyBtn(scriptText)]), sc]));
+    }
+    if (arr(spread.imageCards).length) {
+      var ic = h("div", { class: "img-cards" });
+      spread.imageCards.forEach(function (c) {
+        ic.appendChild(h("div", { class: "img-card" }, [
+          copyBtn(function () { return c.principle + " / " + c.line; }),
+          h("div", { class: "principle", text: c.principle }),
+          h("div", { class: "line", text: c.line }),
+          h("div", { class: "foot", text: "revolutionize-anything" })
+        ]));
+      });
+      cg.appendChild(h("div", { class: "copy-card" }, [h("div", { class: "copy-head" }, [h("p", { class: "label", text: "Image cards" }), copyBtn(function () { return spread.imageCards.map(function (c) { return "- " + c.principle + " / " + c.line; }).join("\n"); }, "Copy all")]), ic]));
+    }
+    if (arr(spread.loopLog).length) {
+      var ll = h("ul", { class: "clean" });
+      spread.loopLog.forEach(function (x) { ll.appendChild(h("li", { text: x })); });
+      cg.appendChild(h("div", { class: "copy-card" }, [h("div", { class: "copy-head" }, [h("p", { class: "label", text: "Loop log" }), copyBtn(function () { return spread.loopLog.map(function (x) { return "- " + x; }).join("\n"); })]), ll]));
+    }
+    if (arr(spread.moments).length) {
+      var ml = h("ul", { class: "moments" });
+      spread.moments.forEach(function (m) { ml.appendChild(h("li", {}, [h("span", { class: "p", text: m.pass }), h("span", { text: m.text + (m.type ? "  ·  " + m.type : "") }), labelTag(m.label)])); });
+      cg.appendChild(h("div", { class: "copy-card" }, [h("div", { class: "copy-head" }, [h("p", { class: "label", text: "Content moments" })]), ml]));
+    }
+    if (cg.children.length) p.appendChild(h("div", { class: "block" }, [h("h3", { class: "block-title", text: "Content pack" }), cg]));
+    return p;
+  }
+
+  function renderPath() {
+    var ap = actionPath || {};
+    var lab = ap.label || "proposed";
+    var p = h("div", {});
+    sectionHead("Actionable path forward", "What to do from where you stand: the cheapest proof this week, the first real yield within 30 days, and how it compounds and spreads by day 90.").forEach(function (n) { if (n) p.appendChild(n); });
+    if (ap.forWhom) p.appendChild(h("p", { class: "path-for" }, [h("b", { text: "Written for. " }), ap.forWhom]));
+
+    var defs = [
+      { key: "thisWeek", when: "This week · days 1–7", title: "Cheapest proof", goal: "Zero-permission actions that test the riskiest assumption." },
+      { key: "first30Days", when: "First 30 days", title: "First real yield", goal: "The minimum working pilot, prototype, or first deal." },
+      { key: "days31to90", when: "Days 31–90", title: "Compound & spread", goal: "Package the proof, publish the first byproduct, give away or sell." }
+    ];
+    var grid = h("div", { class: "horizons" });
+    defs.forEach(function (d, i) {
+      var hz = ap[d.key];
+      if (!hz || !(arr(hz.actions).length || hz.go || hz.kill)) return;
+      var card = h("article", { class: "horizon h" + (i + 1) });
+      card.appendChild(h("div", { class: "hz-top" }, [h("span", { class: "hz-when", text: hz.when || d.when }), labelTag(hz.label || lab)]));
+      card.appendChild(h("h3", { text: hz.title || d.title }));
+      card.appendChild(h("p", { class: "hz-goal", text: hz.goal || d.goal }));
+      if (arr(hz.actions).length) {
+        var ol = h("ol", { class: "hz-actions" });
+        hz.actions.forEach(function (a) {
+          var text = typeof a === "string" ? a : a.text;
+          var al = typeof a === "string" ? null : a.label;
+          ol.appendChild(h("li", {}, [text + " ", al && al !== lab ? labelTag(al) : null]));
+        });
+        card.appendChild(ol);
+      }
+      if (hz.go || hz.kill) {
+        var gk = h("div", { class: "gokill" });
+        if (hz.go) gk.appendChild(h("p", {}, [h("b", { class: "go", text: "Go" }), hz.go]));
+        if (hz.kill) gk.appendChild(h("p", {}, [h("b", { class: "kill", text: "Kill" }), hz.kill]));
+        card.appendChild(gk);
+      }
+      grid.appendChild(card);
+    });
+    if (grid.children.length) p.appendChild(grid);
+
+    var ew = ap.entryWedge;
+    if (ew && (ew.note || arr(ew.wedges).length)) {
+      var w = h("div", { class: "wedge" }, [h("p", { class: "label", text: "Entry wedge · when you don't own the whole system" })]);
+      if (ew.note) w.appendChild(h("p", { class: "wedge-note", text: ew.note }));
+      if (arr(ew.wedges).length) {
+        var wg = h("div", { class: "wedge-grid" });
+        ew.wedges.forEach(function (x) {
+          wg.appendChild(h("div", { class: "wedge-item" }, [
+            h("h4", {}, [h("span", { text: x.who }), labelTag(x.label || lab)]),
+            h("p", { text: x.move })
+          ]));
+        });
+        w.appendChild(wg);
+      }
+      p.appendChild(w);
+    }
+    return p;
+  }
+
+  var tabs = [
+    { id: "solution", name: "Solution & Steps", render: renderSolution },
+    { id: "path", name: "Path Forward", render: renderPath },
+    { id: "loop", name: "Loop & Kills", render: renderLoop },
+    { id: "evidence", name: "Evidence & Receipts", render: renderEvidence },
+    { id: "spread", name: "Spread & Content Pack", render: renderSpread }
+  ];
+  if (!pathPresent) tabs = tabs.filter(function (t) { return t.id !== "path"; });
+  var tablist = document.getElementById("tablist");
+  var buttons = [];
+  var panels = [];
+  tabs.forEach(function (t, i) {
+    var b = h("button", { class: "tab", role: "tab", id: "tab-" + t.id, "aria-controls": "panel-" + t.id, "aria-selected": "false", tabindex: "-1", type: "button" }, [h("span", { class: "n", text: "0" + (i + 1) }), t.name]);
+    var panel = h("section", { class: "panel", role: "tabpanel", id: "panel-" + t.id, "aria-labelledby": "tab-" + t.id, tabindex: "0" });
+    panel.appendChild(t.render());
+    b.addEventListener("click", function () { activate(i, true); });
+    tablist.appendChild(b);
+    main.appendChild(panel);
+    buttons.push(b); panels.push(panel);
+  });
+  function activate(i, updateHash) {
+    buttons.forEach(function (b, j) {
+      var on = i === j;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle("active", on);
+    });
+    if (updateHash && history.replaceState) history.replaceState(null, "", "#" + tabs[i].id);
+  }
+  tablist.addEventListener("keydown", function (e) {
+    var cur = buttons.indexOf(document.activeElement);
+    if (cur < 0) return;
+    var next = null;
+    if (e.key === "ArrowRight") next = (cur + 1) % buttons.length;
+    else if (e.key === "ArrowLeft") next = (cur - 1 + buttons.length) % buttons.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = buttons.length - 1;
+    if (next !== null) { e.preventDefault(); activate(next, true); buttons[next].focus(); }
+  });
+  var initial = tabs.findIndex(function (t) { return "#" + t.id === location.hash; });
+  activate(initial >= 0 ? initial : 0, false);
+  window.addEventListener("hashchange", function () {
+    var i = tabs.findIndex(function (t) { return "#" + t.id === location.hash; });
+    if (i >= 0) activate(i, false);
+  });
+
+  var ff = document.getElementById("footer-files");
+  if (arr(meta.files).length) ff.textContent = "run files: " + meta.files.join(" · ");
+})();
+</script>
+</body>
+</html>
