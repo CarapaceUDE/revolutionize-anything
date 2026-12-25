@@ -10,20 +10,6 @@ The prompts are plain Markdown. They work in any chat model or agent. No tools o
 
 ## Run it in one shot
 
-Copy this into your AI agent (replace the `<...>` line) to have it pull the repo and run the whole workflow for you:
-
-```text
-Use https://github.com/CarapaceUDE/revolutionize-anything to help me solve this problem:
-<describe the friction or problem you want to tackle>
-
-1. Pull or read the repo (prompts/intake.md, prompts/pass.md, prompts/handoff.md, templates/RUN.md, templates/report.html, scripts/render_report.py).
-2. Run prompts/intake.md first. If you already know my context, pre-fill what you know and only ask me about genuine gaps—wait for my quick confirmation before starting Pass 1.
-3. Once I confirm, create a run folder from templates/RUN.md and run the full iterative loop using prompts/pass.md (3–4 passes, max 5) until it converges or hits a stop rule, saving longer probe notes in probes/.
-4. Finish with prompts/handoff.md and scripts/render_report.py, then give me the 30-second summary, the Actionable Path Forward, and the rendered report.html.
-```
-
-## Run it in one shot
-
 Copy this straight into your AI agent as-is (or add your problem at the bottom). It pulls the repo and kicks off the dynamic intake—if it's your daily-driver agent, it pre-fills what it already knows about you and only asks for real gaps before starting the loop:
 
 ```text
