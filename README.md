@@ -8,6 +8,20 @@ Revolutionize Anything is an iterative, first-principles problem-solving loop fo
 
 The prompts are plain Markdown. They work in any chat model or agent. No tools or accounts are required.
 
+## Run it in one shot
+
+Copy this into your AI agent (replace the `<...>` line) to have it pull the repo and run the whole workflow for you:
+
+```text
+Use https://github.com/CarapaceUDE/revolutionize-anything to help me solve this problem:
+<describe the friction or problem you want to tackle>
+
+1. Pull or read the repo (prompts/intake.md, prompts/pass.md, prompts/handoff.md, templates/RUN.md, templates/report.html, scripts/render_report.py).
+2. Run prompts/intake.md first. If you already know my context, pre-fill what you know and only ask me about genuine gaps—wait for my quick confirmation before starting Pass 1.
+3. Once I confirm, create a run folder from templates/RUN.md and run the full iterative loop using prompts/pass.md (3–4 passes, max 5) until it converges or hits a stop rule, saving longer probe notes in probes/.
+4. Finish with prompts/handoff.md and scripts/render_report.py, then give me the 30-second summary, the Actionable Path Forward, and the rendered report.html.
+```
+
 ## Quick start
 
 1. **Intake (optional).** Give the agent [`prompts/intake.md`](prompts/intake.md) and your problem. If the agent already knows you, it pre-fills four fields (friction, lane or niche, existing edges, boundaries and must-keeps), marks anything it inferred, and shows a 4-line summary for you to confirm. It asks only about real gaps. In a fresh chat it asks up to four questions in one message. Say "blank slate" to skip personal context.
