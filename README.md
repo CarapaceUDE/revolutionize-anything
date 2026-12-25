@@ -22,6 +22,22 @@ Use https://github.com/CarapaceUDE/revolutionize-anything to help me solve this 
 4. Finish with prompts/handoff.md and scripts/render_report.py, then give me the 30-second summary, the Actionable Path Forward, and the rendered report.html.
 ```
 
+## Run it in one shot
+
+Copy this straight into your AI agent as-is (or add your problem at the bottom). It pulls the repo and kicks off the dynamic intake—if it's your daily-driver agent, it pre-fills what it already knows about you and only asks for real gaps before starting the loop:
+
+```text
+Pull or read https://github.com/CarapaceUDE/revolutionize-anything (prompts/intake.md, prompts/pass.md, prompts/handoff.md, templates/RUN.md, templates/report.html, scripts/render_report.py) and run it with me.
+
+Start with prompts/intake.md—do NOT start Pass 1 or try to solve anything yet:
+- If you already know me (memory, chat history, or workspace context), silently pre-fill the four intake fields (Friction, Lane / business / niche, Existing edges, Hard boundaries & must-keeps), mark inferred lines as (inferred) and unknowns as ?, show me the 4-line summary to confirm, and ask at most 1–2 targeted questions for real gaps.
+- If this is a fresh chat with no context on me, ask the intake questions in one message (leaving out anything I already gave you) and let me say "blank slate" to skip personal context.
+
+Once I confirm (or say "go" / "blank slate"), create a run folder from templates/RUN.md, run the iterative loop with prompts/pass.md (3–4 passes, max 5, saving longer probe notes in probes/) until it converges or hits a stop rule, then finish with prompts/handoff.md and scripts/render_report.py and give me the 30-second summary, the Actionable Path Forward, and the rendered report.html.
+
+Problem (optional — leave blank to figure it out during intake):
+```
+
 ## Quick start
 
 1. **Intake (optional).** Give the agent [`prompts/intake.md`](prompts/intake.md) and your problem. If the agent already knows you, it pre-fills four fields (friction, lane or niche, existing edges, boundaries and must-keeps), marks anything it inferred, and shows a 4-line summary for you to confirm. It asks only about real gaps. In a fresh chat it asks up to four questions in one message. Say "blank slate" to skip personal context.
